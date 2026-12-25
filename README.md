@@ -12,7 +12,7 @@ Band pages, music CVs, a notice board and a private rehearsal calendar. A static
 
 - `config.js`: relays, photo servers, report link, blocked accounts
 - `db.js`: keys, signing, encryption, relays, cleaning of incoming data
-- `app.js`: pages, forms, wall, tuner
+- `app.js`: pages, forms, wall
 - `sw.js`, `manifest.webmanifest`: offline use and installing on a phone
 - `vendor/nostr-tools.js`: nostr-tools 2.27.0, bundled. Its licence is beside it.
 - `fonts/`: open fonts from Fontsource (Google Fonts), served locally
