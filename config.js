@@ -1,0 +1,11 @@
+// Settings for this copy of Musiofile.
+const CONFIG = {
+  // Public Nostr relays that store the data. Everyone must share at least one.
+  RELAYS: ['wss://relay.damus.io', 'wss://nos.lol', 'wss://relay.primal.net', 'wss://relay.nostr.net'],
+  // Blossom servers that store photos. New hosts must also be added to img-src in index.html.
+  MEDIA: ['https://blossom.primal.net', 'https://blossom.band'],
+  // Where people report abuse, for example the repository's issues page.
+  REPORT: 'https://github.com/realmykey/musiofile/issues/new?title=',
+  // Public keys (hex, shown in the address of a page) that nobody sees in this copy.
+  BLOCKED: []
+};

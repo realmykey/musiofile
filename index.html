@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Musiofile</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://blossom.primal.net https://blossom.band; connect-src 'self' wss: https://blossom.primal.net https://blossom.band; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Band pages, music CVs and a rehearsal calendar for bands and players who are just getting started.">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ff9ebb">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/192.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a href="#bands">Musiofile</a><nav aria-label="Main" id="nav"></nav><button id="mebtn" data-a="me">My musiofile</button></header>
+<div class="note" id="note" role="status" hidden></div>
+<main id="view"><p role="status">Tuning up…</p><noscript>Musiofile needs JavaScript.</noscript></main>
+<footer><a href="#account">Account</a><a href="#about">About and privacy</a></footer>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog><div id="toast" role="status" hidden></div>
+<script src="config.js"></script><script src="vendor/nostr-tools.js"></script><script src="db.js"></script><script src="app.js"></script>
+</body></html>
