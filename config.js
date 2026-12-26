@@ -10,5 +10,5 @@ const CONFIG = {
   // Where people report abuse, for example the repository's issues page.
   REPORT: 'https://github.com/realmykey/musiofile/issues/new?title=',
   // Public keys (hex, shown in the address of a page) that nobody sees in this copy.
-  BLOCKED: []
+  BLOCKED: ['ea0ef210a712e4642abdc1c0912fcc440dde6c53e4f07cd8fa26a88496574413'] // test profile
 };

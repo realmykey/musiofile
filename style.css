@@ -94,3 +94,9 @@ footer{padding:22px max(16px,4vw);border-top:3px solid var(--ink);display:flex;f
 .key{font-family:ui-monospace,monospace!important;font-size:14px!important}
 .dl{padding:22px;display:grid;gap:14px}
 .lock{padding:10px 14px;background:color-mix(in srgb,var(--ink) 9%,var(--bg));margin-top:18px}
+
+.steps{background:color-mix(in srgb,var(--ink) 9%,var(--bg));padding:22px;margin-bottom:40px}.steps ol{margin:14px 0 0;padding:0;list-style:none}.steps li{padding:10px 0;border-top:2px solid color-mix(in srgb,var(--ink) 20%,transparent);opacity:.75}.steps .dn{text-decoration:line-through}.steps .nx{opacity:1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+dialog form,.more{grid-template-columns:repeat(2,minmax(0,1fr))}dialog form>*,.more>*{grid-column:1/-1}dialog form>.h,.more>.h{grid-column:auto}.more{display:grid;gap:16px;padding-top:16px}summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+.up,.thin{display:none}@media(max-width:620px){.thin{display:inline}.fat{display:none}}@container(max-width:559px){.up{display:inline-flex}.tl2{display:none}}
+input[type=file]{max-width:100%}input::file-selector-button{font:inherit;font-weight:700;min-height:40px;padding:6px 14px;margin-right:10px;border:2px solid currentColor;border-radius:4px;background:none;color:inherit;cursor:pointer}
+@container(max-width:559px){.wall:not(.ed) .pins{grid-auto-flow:dense}}.note:not([hidden]){display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.note button{margin:0}

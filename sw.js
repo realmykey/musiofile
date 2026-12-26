@@ -1,5 +1,5 @@
 // Newest files first, saved copies when offline.
-const CACHE = 'musiofile-4', FILES = ['./', 'index.html', 'style.css', 'config.js', 'db.js', 'app.js', 'vendor/nostr-tools.js', 'manifest.webmanifest', 'icons/192.png'];
+const CACHE = 'musiofile-5', FILES = ['./', 'index.html', 'style.css', 'config.js', 'db.js', 'app.js', 'vendor/nostr-tools.js', 'manifest.webmanifest', 'icons/192.png'];
 addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'no-cache'})))).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('musiofile-') && x !== CACHE).map(x => caches.delete(x)))).then(() => clients.claim())));
 addEventListener('fetch', e => {

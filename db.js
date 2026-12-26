@@ -161,7 +161,7 @@ const api = {
   join: t => { const h = readKey(t), p = N.getPublicKey(un(h)); K.left = K.left.filter(x => x !== p); K.bands[p] = h; keepKeys(); syncKeys(); subMine(); return p },
   invite: pk => N.nip19.nsecEncode(un(K.bands[pk])),
   leave: pk => { delete K.bands[pk]; K.left.push(pk); keepKeys(); syncKeys(); for (const i in S.events) if (S.events[i].owner === pk) delete S.events[i]; subMine(); changed() },
-  signOut: () => { ['keys', 'ev', 'saved', 'mute', 'again'].forEach(k => localStorage.removeItem('mf.' + k)); location.hash = 'bands'; location.reload() },
+  signOut: () => { ['keys', 'ev', 'saved', 'mute', 'again', 'steps'].forEach(k => localStorage.removeItem('mf.' + k)); location.hash = 'bands'; location.reload() },
   status: () => relays.map(r => [r.url, !!r.up]),
   waiting: () => Object.values(ls.get('ev', {})).filter(x => !x.s).length,
 
