@@ -6,7 +6,7 @@ const CONFIG = {
   MEDIA: ['https://blossom.primal.net', 'https://blossom.band'],
   // Address of the calendar feed (see calendar-feed/worker.js), such as 'https://musiofile.name.workers.dev'.
   // Leave empty to hide the live calendar link.
-  FEED: '',
+  FEED: 'https://musiofile.miki8g.workers.dev',
   // Where people report abuse, for example the repository's issues page.
   REPORT: 'https://github.com/realmykey/musiofile/issues/new?title=',
   // Public keys (hex, shown in the address of a page) that nobody sees in this copy.
