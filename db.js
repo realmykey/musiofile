@@ -68,6 +68,7 @@ const ingest = (ev, fromRelay) => {
     const a = addr(ev), d = a.slice(65); if (!d.startsWith(PRE)) return;
     const old = latest.get(a); if (old && (old.created_at > ev.created_at || old.id === ev.id || (old.created_at === ev.created_at && old.id < ev.id))) return;
     const name = d.slice(PRE.length), mine = !!secret(ev.pubkey);
+    if (name.startsWith('feed:')) { if (mine && (!fromRelay || N.verifyEvent(ev))) latest.set(a, ev); return }
     const c = name === 'keys' ? 'keys' : Object.keys(T).find(k => T[k][0].endsWith(':') ? name.startsWith(T[k][0]) : name === T[k][0]);
     if (!c || ((c === 'events' || c === 'keys') && !mine)) return;
     if (fromRelay && !N.verifyEvent(ev)) return;
@@ -82,7 +83,7 @@ const ingest = (ev, fromRelay) => {
   } catch { /* unreadable event: ignore */ }
 };
 const emit = (pk, d, content, t, priv) => {
-  const body = JSON.stringify(content);
+  const body = typeof content === 'string' ? content : JSON.stringify(content);
   if (new Blob([body]).size > 45000) throw new Error('That’s too much for one entry. Shorten the text a little.');
   const a = pk + ':' + PRE + d, tags = [['d', PRE + d]]; if (t) tags.push(['t', tag(t)]);
   const ev = N.finalizeEvent({kind: KIND, created_at: Math.max(Math.floor(Date.now() / 1000), (latest.get(a)?.created_at ?? 0) + 1), tags, content: priv ? N.nip44.v2.encrypt(body, self(pk)) : body}, un(secret(pk)));
@@ -91,6 +92,16 @@ const emit = (pk, d, content, t, priv) => {
 const save = (c, owner, rid, data) => {
   if (!secret(owner)) throw new Error('Only the owner can change this.');
   const [d, t] = T[c]; emit(owner, d + (rid || ''), CLEAN[c](data), t, c === 'events'); return owner + (rid || '');
+};
+// Calendar feed: a short copy of a band's plans, encrypted with a key made from the band's own key.
+// Whoever has the feed address can read titles, times and places, but can't edit or see the rest.
+const b64 = b => btoa(Array.from(b, x => String.fromCharCode(x)).join(''));
+const sha = async b => new Uint8Array(await crypto.subtle.digest('SHA-256', b));
+const feedKey = pk => sha(new TextEncoder().encode('musiofile-feed:' + secret(pk)));
+const feed = async (pk, f) => {
+  const k = await feedKey(pk), iv = crypto.getRandomValues(new Uint8Array(12)), key = await crypto.subtle.importKey('raw', k, 'AES-GCM', false, ['encrypt']);
+  const c = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv}, key, new TextEncoder().encode(JSON.stringify(f))));
+  emit(pk, 'feed:' + hex(await sha(k)).slice(0, 32), b64(iv) + '.' + b64(c));
 };
 const remove = (c, id) => {
   const o = S[c][id]; if (!o || !secret(o.owner)) return;
@@ -139,6 +150,7 @@ const mergeKeys = o => {
 const readKey = t => { t = String(t).trim(); if (/nsec1[a-z0-9]+/.test(t)) { const d = N.nip19.decode(t.match(/nsec1[a-z0-9]+/)[0]); return hex(d.data) } if (HEX.test(t)) return t; throw new Error('That isn’t a recovery key. It starts with nsec1.') };
 const setMe = h => { K.me = h; keepKeys(); me = N.getPublicKey(un(h)); delete box[me]; subMine(); changed(); return me };
 const api = {
+  feed, feedUrl: async pk => CONFIG.FEED.replace(/\/$/, '') + '/' + hex(await feedKey(pk)) + '.ics',
   S, on, ls, save, remove, watch, done, syncKeys,
   get me() { return me }, get bands() { return Object.keys(K.bands) }, can: pk => !!secret(pk),
   create: () => { const p = setMe(hex(N.generateSecretKey())); api.fresh = true; return p },
